@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Mi ruta y mis guardados</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Enlace de salto para accesibilidad con teclado -->
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Encabezado principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">CE</span>
+        <div>
+          <h1 class="brand-title">Conecta Empleo</h1>
+          <p class="user-greeting">Hola, Valeria — Perfil: Estudiante de Ingeniería de Sistemas</p>
+        </div>
+      </div>
+
+      <!-- Barra de navegación consistente (Vista Escritorio) -->
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">1. Mi ruta y guardados</a></li>
+          <li><a href="pantalla2.html">2. Comparador</a></li>
+          <li><a href="pantalla3.html">3. Postulación guiada</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <!-- Región de retroalimentación inmediata accesible -->
+    <div id="live-feedback" class="feedback-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- Sección de búsqueda y filtros -->
+    <section class="search-section" aria-labelledby="titulo-busqueda">
+      <h2 id="titulo-busqueda" class="visually-hidden">Búsqueda de oportunidades</h2>
+      <form class="search-bar" id="form-busqueda-p1">
+        <label for="input-busqueda" class="visually-hidden">Buscar empleos, cursos o mentorías</label>
+        <input type="search" id="input-busqueda" placeholder="Buscar puestos junior, prácticas, certificaciones...">
+        <button type="button" class="btn btn-secondary" id="btn-toggle-filtros" aria-expanded="false" aria-controls="panel-filtros-p1">
+          Filtros (2)
+        </button>
+        <button type="submit" class="btn btn-primary">Buscar</button>
+      </form>
+
+      <div id="panel-filtros-p1" class="filter-drawer" hidden>
+        <fieldset>
+          <legend>Filtrar guardados por tipo:</legend>
+          <label><input type="checkbox" class="filtro-p1" value="practicas" checked> Prácticas preprofesionales</label>
+          <label><input type="checkbox" class="filtro-p1" value="junior" checked> Empleo Junior</label>
+          <label><input type="checkbox" class="filtro-p1" value="certificacion" checked> Certificación</label>
+        </fieldset>
+      </div>
+    </section>
+
+    <div class="dashboard-grid">
+      <!-- Columna Principal: Ruta de competencias + Guardados -->
+      <div class="primary-column">
+        <!-- Tarjeta: Mi ruta de competencias -->
+        <section class="card" aria-labelledby="titulo-ruta">
+          <div class="card-header">
+            <h2 id="titulo-ruta">Mi ruta de competencias</h2>
+            <span class="badge badge-navy">Meta: Analista de Datos Jr.</span>
+          </div>
+
+          <!-- Barra de progreso del perfil -->
+          <div class="progress-wrapper">
+            <div class="progress-label">
+              <span>Completitud y ajuste del perfil</span>
+              <strong id="porcentaje-ruta">70 %</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-labelledby="titulo-ruta">
+              <div class="progress-fill" id="barra-ruta" style="width: 70%;"></div>
+            </div>
+          </div>
+
+          <!-- Brechas detectadas -->
+          <div class="gaps-box">
+            <h3>Brechas detectadas para tus ofertas guardadas:</h3>
+            <ul class="tag-list">
+              <li class="tag tag-warning">SQL Intermedio (requerido en 2 ofertas)</li>
+              <li class="tag tag-neutral">Inglés B2 técnico</li>
+            </ul>
+          </div>
+
+          <!-- Bloque Sugerencia de IA -->
+          <article class="ai-box" id="bloque-ia-p1" aria-labelledby="titulo-ia-p1">
+            <div class="ai-header">
+              <h3 id="titulo-ia-p1">Sugerencia de IA: Curso intensivo de SQL Aplicado (12 h)</h3>
+              <span class="ai-badge">Simulación de IA</span>
+            </div>
+            <p id="texto-sugerencia-ia">
+              Completar esta microcredencial gratuita elevará tu compatibilidad del <strong>70 % al 85 %</strong> en vacantes de datos.
+            </p>
+
+            <!-- Campo editable oculto por defecto para control del usuario -->
+            <div id="editor-sugerencia-ia" class="ai-editor" hidden>
+              <label for="select-alternativa-ia">Elige otra ruta de aprendizaje:</label>
+              <select id="select-alternativa-ia">
+                <option value="Curso intensivo de SQL Aplicado (12 h)">Curso intensivo de SQL Aplicado (12 h) — +15 %</option>
+                <option value="Taller de Power BI y Dashboards (8 h)">Taller de Power BI y Dashboards (8 h) — +12 %</option>
+                <option value="Mentoría: Preparación de CV Técnico">Mentoría: Preparación de CV Técnico — +10 %</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-guardar-edicion-ia">Guardar cambio</button>
+            </div>
+
+            <div class="ai-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-aceptar-ia">Aceptar</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-editar-ia">Editar</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-descartar-ia">Descartar</button>
+              <button type="button" class="btn-link" id="btn-explicar-ia" aria-expanded="false" aria-controls="explicacion-ia-p1">
+                ¿Por qué me lo recomienda?
+              </button>
+            </div>
+
+            <div id="explicacion-ia-p1" class="ai-explanation" hidden>
+              <p><strong>Transparencia algorítmica:</strong> Esta recomendación se generó cruzando tu carrera actual (Ingeniería de Sistemas) con los requisitos obligatorios de las 2 ofertas que guardaste esta semana, donde SQL aparece como filtro excluyente.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Sección: Mis guardados -->
+        <section class="section-block" aria-labelledby="titulo-guardados">
+          <div class="section-header">
+            <h2 id="titulo-guardados">Mis guardados (3)</h2>
+            <span class="helper-text">Revisa requisitos antes de postular</span>
+          </div>
+
+          <div class="cards-list" id="lista-guardados">
+            <!-- Tarjeta 1 -->
+            <article class="card job-card" data-categoria="practicas">
+              <div class="job-card-top">
+                <div>
+                  <h3>Practicante de Inteligencia de Negocios</h3>
+                  <p class="company-meta">Andes Tech S.A. &bull; Híbrido (Lima)</p>
+                </div>
+                <span class="deadline-badge" role="status">
+                  <span aria-hidden="true">&#9200;</span> Cierra en 3 días
+                </span>
+              </div>
+              <p class="req-preview">Requisitos clave: Excel avanzado, <strong>SQL básico</strong> (Cumples 4/4).</p>
+              <div class="card-actions">
+                <button type="button" class="btn btn-secondary btn-sm btn-recordatorio" data-oferta="Practicante de Inteligencia de Negocios" aria-pressed="false">
+                  &#128276; Recordatorio
+                </button>
+                <a href="pantalla3.html" class="btn btn-primary btn-sm">Postular</a>
+              </div>
+            </article>
+
+            <!-- Tarjeta 2 -->
+            <article class="card job-card" data-categoria="junior">
+              <div class="job-card-top">
+                <div>
+                  <h3>Analista Junior de Operaciones</h3>
+                  <p class="company-meta">Logística del Sur &bull; Presencial</p>
+                </div>
+                <span class="deadline-badge" role="status">
+                  <span aria-hidden="true">&#9200;</span> Cierra en 3 días
+                </span>
+              </div>
+              <p class="req-preview">Requisitos clave: <strong>SQL Intermedio</strong> (Brecha detectada).</p>
+              <div class="card-actions">
+                <button type="button" class="btn btn-secondary btn-sm btn-recordatorio" data-oferta="Analista Junior de Operaciones" aria-pressed="false">
+                  &#128276; Recordatorio
+                </button>
+                <a href="pantalla3.html" class="btn btn-primary btn-sm">Postular</a>
+              </div>
+            </article>
+
+            <!-- Tarjeta 3 -->
+            <article class="card job-card" data-categoria="certificacion">
+              <div class="job-card-top">
+                <div>
+                  <h3>Beca Certificación Fundamentos Cloud</h3>
+                  <p class="company-meta">Fundación Digital &bull; 100 % Remoto</p>
+                </div>
+                <span class="badge badge-navy">Cierra en 9 días</span>
+              </div>
+              <p class="req-preview">Requisitos clave: Estudiante de últimos ciclos (Cumples 3/3).</p>
+              <div class="card-actions">
+                <button type="button" class="btn btn-secondary btn-sm btn-recordatorio" data-oferta="Beca Certificación Fundamentos Cloud" aria-pressed="false">
+                  &#128276; Recordatorio
+                </button>
+                <a href="pantalla3.html" class="btn btn-primary btn-sm">Postular</a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- Columna Lateral: Minicalendario de próximas fechas límite -->
+      <aside class="secondary-column" aria-labelledby="titulo-calendario">
+        <section class="card calendar-card">
+          <h2 id="titulo-calendario">Próximas fechas límite</h2>
+          <p class="calendar-month">Diciembre 2026</p>
+          <table class="mini-calendar" aria-label="Calendario de cierres de convocatoria">
+            <thead>
+              <tr>
+                <th scope="col">Lu</th>
+                <th scope="col">Ma</th>
+                <th scope="col">Mi</th>
+                <th scope="col">Ju</th>
+                <th scope="col">Vi</th>
+                <th scope="col">Sá</th>
+                <th scope="col">Do</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td></td>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+                <td>4</td>
+                <td>5</td>
+                <td>6</td>
+              </tr>
+              <tr>
+                <td class="cal-today" aria-label="Hoy, 7 de diciembre">7</td>
+                <td>8</td>
+                <td>9</td>
+                <td class="cal-deadline">
+                  <button type="button" class="cal-btn" data-evento="10 Dic: Cierre de 2 ofertas guardadas (Andes Tech y Logística del Sur)" aria-label="10 de diciembre, fecha límite">
+                    10
+                  </button>
+                </td>
+                <td>11</td>
+                <td>12</td>
+                <td>13</td>
+              </tr>
+              <tr>
+                <td>14</td>
+                <td>15</td>
+                <td class="cal-deadline">
+                  <button type="button" class="cal-btn" data-evento="16 Dic: Cierre Beca Certificación Fundamentos Cloud" aria-label="16 de diciembre, fecha límite">
+                    16
+                  </button>
+                </td>
+                <td>17</td>
+                <td>18</td>
+                <td>19</td>
+                <td>20</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="detalle-fecha-calendario" class="calendar-detail" aria-live="polite">
+            <strong>10 Dic:</strong> Cierre de 2 ofertas guardadas (Andes Tech y Logística del Sur).
+          </p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Conecta Empleo &copy; 2026 — Plataforma accesible de empleabilidad y desarrollo profesional.</p>
+    </div>
+  </footer>
+
+  <!-- Navegación inferior consistente (Móvil / Acceso rápido) -->
+  <nav class="bottom-nav" aria-label="Navegación inferior de pantallas">
+    <a href="index.html" aria-current="page">
+      <span class="nav-icon" aria-hidden="true">&#127968;</span>
+      <span>Mi ruta</span>
+    </a>
+    <a href="pantalla2.html">
+      <span class="nav-icon" aria-hidden="true">&#9878;</span>
+      <span>Comparador</span>
+    </a>
+    <a href="pantalla3.html">
+      <span class="nav-icon" aria-hidden="true">&#128221;</span>
+      <span>Postulación</span>
+    </a>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

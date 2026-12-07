@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Postulación guiada y seguimiento</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="accessible-mode">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Encabezado con controles de accesibilidad -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">CE</span>
+        <div>
+          <h1 class="brand-title">Postulación guiada</h1>
+          <p class="user-greeting">Asistencia paso a paso para Don Jorge Quispe</p>
+        </div>
+      </div>
+
+      <!-- Barra de herramientas de diseño inclusivo -->
+      <div class="a11y-toolbar" role="toolbar" aria-label="Herramientas de lectura y ayuda">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-texto-menos" aria-label="Reducir tamaño de texto">A-</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-texto-mas" aria-label="Aumentar tamaño de texto">A+</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-alto-contraste" aria-pressed="false">
+          Alto contraste
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-glosario" aria-expanded="false" aria-controls="panel-glosario">
+          ¿Qué significa?
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación superior consistente -->
+    <div class="container">
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">1. Mi ruta y guardados</a></li>
+          <li><a href="pantalla2.html">2. Comparador</a></li>
+          <li><a href="pantalla3.html" aria-current="page">3. Postulación guiada</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container main-content guided-main">
+    <!-- Panel desplegable de Glosario de términos técnicos -->
+    <section id="panel-glosario" class="card glossary-panel" aria-labelledby="titulo-glosario" hidden>
+      <div class="card-header">
+        <h2 id="titulo-glosario">Diccionario fácil (¿Qué significa?)</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-cerrar-glosario">Cerrar</button>
+      </div>
+      <dl class="glossary-list">
+        <dt>Modalidad Híbrida</dt>
+        <dd>Significa que trabajas algunos días desde tu casa y otros días vas a la oficina o local.</dd>
+        <dt>CV (Currículum Vitae)</dt>
+        <dd>Es la hoja resumen con tu experiencia de trabajo, oficios y datos de contacto.</dd>
+        <dt>En revisión</dt>
+        <dd>La empresa ya recibió tus datos y una persona los está leyendo.</dd>
+      </dl>
+    </section>
+
+    <div id="live-feedback" class="feedback-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- Indicador claro de progreso -->
+    <section class="step-indicator-card" aria-label="Progreso de postulación">
+      <p class="step-badge">Paso 2 de 4: Revisa y confirma tus datos</p>
+      <div class="progress-track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Paso 2 de 4">
+        <div class="progress-fill" style="width: 50%;"></div>
+      </div>
+    </section>
+
+    <!-- Tarjeta del Asistente de Voz (Simulación de IA) -->
+    <section class="card voice-card" aria-labelledby="titulo-voz">
+      <div class="ai-header">
+        <h2 id="titulo-voz">Asistente de voz</h2>
+        <span class="ai-badge">Simulación de IA</span>
+      </div>
+      <p class="voice-help">Si prefieres no escribir, presiona el botón grande y dicta tu experiencia.</p>
+
+      <div class="voice-controls">
+        <button type="button" class="btn-mic" id="btn-microfono" aria-pressed="false">
+          <span class="mic-icon" aria-hidden="true">&#127908;</span>
+          <span id="texto-btn-mic">Hablar por micrófono</span>
+        </button>
+
+        <button type="button" class="btn btn-secondary btn-large" id="btn-escuchar-pantalla">
+          <span aria-hidden="true">&#128266;</span> Escuchar esta pantalla
+        </button>
+      </div>
+
+      <!-- Recuadro con lo que el sistema entendió -->
+      <div class="voice-transcript" aria-live="polite">
+        <label for="texto-entendido"><strong>Lo que el sistema entendió:</strong></label>
+        <textarea id="texto-entendido" rows="3" readonly>Aún no has dictado nada. Presiona "Hablar por micrófono" para dictar tu experiencia.</textarea>
+        <div id="acciones-voz" class="voice-confirm-actions" hidden>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-confirmar-voz">Sí, eso dije</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-repetir-voz">Volver a dictar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Datos ya registrados (Reconocimiento antes que recuerdo) -->
+    <section class="card" aria-labelledby="titulo-datos-guardados">
+      <h2 id="titulo-datos-guardados">Tus datos ya registrados</h2>
+      <p>No tienes que volver a escribirlos. Solo dinos si están bien:</p>
+
+      <ul class="data-check-list">
+        <li class="data-item" id="item-dato-1">
+          <div>
+            <span class="data-label">Nombre y teléfono:</span>
+            <strong id="valor-dato-1">Jorge Luis Quispe — 987 654 321</strong>
+          </div>
+          <div class="data-buttons">
+            <button type="button" class="btn btn-primary btn-sm btn-confirmar-dato" data-target="1">
+              &#10003; Es correcto
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm btn-cambiar-dato" data-target="1">
+              Cambiar
+            </button>
+          </div>
+        </li>
+
+        <li class="data-item" id="item-dato-2">
+          <div>
+            <span class="data-label">Oficio y experiencia:</span>
+            <strong id="valor-dato-2">Operario de almacén e inventario (10 años)</strong>
+          </div>
+          <div class="data-buttons">
+            <button type="button" class="btn btn-primary btn-sm btn-confirmar-dato" data-target="2">
+              &#10003; Es correcto
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm btn-cambiar-dato" data-target="2">
+              Cambiar
+            </button>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Enlace de privacidad visible y comprensible -->
+      <div class="privacy-box">
+        <button type="button" class="btn-link" id="btn-privacidad" aria-expanded="false" aria-controls="detalle-privacidad">
+          &#128274; Privacidad: quién puede ver mis datos
+        </button>
+        <div id="detalle-privacidad" class="ai-explanation" hidden>
+          <p><strong>Tu información está protegida:</strong> Solo la empresa a la que postulas (<em>Almacenes del Norte</em>) verá tu teléfono y experiencia. Nunca vendemos ni publicamos tus datos en internet.</p>
+        </div>
+      </div>
+
+      <!-- Prevención de errores: botón deshabilitado hasta confirmar ambos bloques de datos -->
+      <div class="submit-box">
+        <p id="aviso-habilitar" class="helper-warning">
+          Para evitar errores, confirma los 2 datos arriba ("Es correcto") para activar el botón de envío.
+        </p>
+        <button type="button" class="btn btn-primary btn-large btn-block" id="btn-enviar-postulacion" disabled>
+          Enviar postulación
+        </button>
+      </div>
+    </section>
+
+    <!-- Línea de tiempo del estado de la postulación -->
+    <section class="card" aria-labelledby="titulo-timeline">
+      <h2 id="titulo-timeline">Seguimiento de tu postulación</h2>
+      <ol class="timeline" id="timeline-postulacion">
+        <li class="timeline-step active" id="paso-enviada">
+          <span class="step-dot" aria-hidden="true">1</span>
+          <div>
+            <strong>Enviada</strong>
+            <p>Tu solicitud llega directo a la empresa con comprobante.</p>
+          </div>
+        </li>
+        <li class="timeline-step" id="paso-revision">
+          <span class="step-dot" aria-hidden="true">2</span>
+          <div>
+            <strong>En revisión</strong>
+            <p>El encargado revisa tu experiencia.</p>
+          </div>
+        </li>
+        <li class="timeline-step" id="paso-entrevista">
+          <span class="step-dot" aria-hidden="true">3</span>
+          <div>
+            <strong>Entrevista</strong>
+            <p>Te llamarán o escribirán para conversar.</p>
+          </div>
+        </li>
+        <li class="timeline-step" id="paso-resultado">
+          <span class="step-dot" aria-hidden="true">4</span>
+          <div>
+            <strong>Resultado</strong>
+            <p>Recibirás una respuesta clara, sea positiva o no.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Conecta Empleo &copy; 2026 — Diseño inclusivo para todas las personas.</p>
+    </div>
+  </footer>
+
+  <!-- Menú inferior con íconos grandes y texto -->
+  <nav class="bottom-nav bottom-nav-large" aria-label="Menú inferior accesible">
+    <a href="index.html">
+      <span class="nav-icon-lg" aria-hidden="true">&#127968;</span>
+      <span>Inicio / Ruta</span>
+    </a>
+    <a href="pantalla2.html">
+      <span class="nav-icon-lg" aria-hidden="true">&#9878;</span>
+      <span>Comparar</span>
+    </a>
+    <a href="pantalla3.html" aria-current="page">
+      <span class="nav-icon-lg" aria-hidden="true">&#9989;</span>
+      <span>Mi Postulación</span>
+    </a>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

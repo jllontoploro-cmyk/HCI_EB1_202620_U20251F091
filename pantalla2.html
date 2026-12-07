@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Comparador de oportunidades</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Encabezado con botón Volver y navegación consistente -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="btn btn-secondary btn-sm" aria-label="Volver a Mi ruta y mis guardados">&larr; Volver</a>
+        <div>
+          <h1 class="brand-title">Comparador de oportunidades</h1>
+          <p class="user-greeting">Carlos Mendoza &bull; 6 años de experiencia en Gestión de Proyectos</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">1. Mi ruta y guardados</a></li>
+          <li><a href="pantalla2.html" aria-current="page">2. Comparador</a></li>
+          <li><a href="pantalla3.html">3. Postulación guiada</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <div id="live-feedback" class="feedback-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- Filtros recientes como etiquetas seleccionables -->
+    <section class="card filter-chips-section" aria-labelledby="titulo-filtros-p2">
+      <h2 id="titulo-filtros-p2" class="section-subtitle">Filtros recientes aplicados:</h2>
+      <div class="chip-group" role="group" aria-label="Filtros recientes seleccionables">
+        <button type="button" class="chip active" aria-pressed="true">Modalidad Híbrida / Remota</button>
+        <button type="button" class="chip active" aria-pressed="true">Liderazgo de equipos</button>
+        <button type="button" class="chip" aria-pressed="false">Sector Fintech</button>
+        <button type="button" class="chip" aria-pressed="false">Seguro internacional</button>
+      </div>
+    </section>
+
+    <div class="comparator-layout">
+      <!-- Tabla comparativa de tres ofertas -->
+      <section class="card table-section" aria-labelledby="titulo-tabla-comp">
+        <div class="card-header">
+          <h2 id="titulo-tabla-comp">Comparativa lado a lado (3 ofertas)</h2>
+          <span class="helper-text">Selecciona una oferta para postular</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">Criterio</th>
+                <th scope="col">
+                  <label class="offer-selector">
+                    <input type="radio" name="oferta-elegida" value="Oferta A: TechLead Global" checked>
+                    <span>Oferta A: TechLead Global</span>
+                  </label>
+                </th>
+                <th scope="col">
+                  <label class="offer-selector">
+                    <input type="radio" name="oferta-elegida" value="Oferta B: Banco Horizonte">
+                    <span>Oferta B: Banco Horizonte</span>
+                  </label>
+                </th>
+                <th scope="col">
+                  <label class="offer-selector">
+                    <input type="radio" name="oferta-elegida" value="Oferta C: NovaSalud">
+                    <span>Oferta C: NovaSalud</span>
+                  </label>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Remuneración</th>
+                <td class="best-cell">
+                  <span class="best-tag">&#9733; Mejor opción</span><br>
+                  <strong>S/ 9,500</strong> + bono anual
+                </td>
+                <td>S/ 8,800 fijo</td>
+                <td>S/ 8,200 + utilidades</td>
+              </tr>
+              <tr>
+                <th scope="row">Modalidad</th>
+                <td>Híbrido (2 días oficina)</td>
+                <td>Presencial (4 días)</td>
+                <td class="best-cell">
+                  <span class="best-tag">&#9733; Mejor opción</span><br>
+                  <strong>100 % Remoto</strong>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Ubicación</th>
+                <td>San Isidro, Lima</td>
+                <td>Miraflores, Lima</td>
+                <td>Remoto (Perú / Latam)</td>
+              </tr>
+              <tr>
+                <th scope="row">Beneficios</th>
+                <td>EPS 80 % + vale alimentos</td>
+                <td class="best-cell">
+                  <span class="best-tag">&#9733; Mejor opción</span><br>
+                  <strong>EPS 100 % + 30 días libres</strong>
+                </td>
+                <td>EPS 70 % + presupuesto home office</td>
+              </tr>
+              <tr>
+                <th scope="row">Crecimiento profesional</th>
+                <td class="best-cell">
+                  <span class="best-tag">&#9733; Mejor opción</span><br>
+                  <strong>Plan carrera regional + presupuesto cursos</strong>
+                </td>
+                <td>Línea de carrera anual</td>
+                <td>Mentoría ejecutiva</td>
+              </tr>
+              <!-- Fila de requisitos con prevención de errores -->
+              <tr class="req-row">
+                <th scope="row">Requisitos del puesto</th>
+                <td>
+                  <span class="req-status ok">&#10003; Cumples 6 de 6</span>
+                  <p class="req-note">Perfil completo sin brechas.</p>
+                </td>
+                <td>
+                  <span class="req-status warn">&#9888; Cumples 5 de 6</span>
+                  <p class="deadline-badge req-alert">Te falta: Certificación PMP vigente</p>
+                </td>
+                <td>
+                  <span class="req-status ok">&#10003; Cumples 6 de 6</span>
+                  <p class="req-note">Perfil completo sin brechas.</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Acciones de la comparativa -->
+        <div class="table-actions">
+          <button type="button" class="btn btn-primary" id="btn-postular-elegida">
+            Postular a la oferta elegida
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-guardar-comparacion">
+            Guardar comparación
+          </button>
+        </div>
+      </section>
+
+      <!-- Panel lateral: Sectores compatibles (IA) con control de usuario -->
+      <aside class="card ai-panel" aria-labelledby="titulo-ia-p2">
+        <div class="ai-header">
+          <h2 id="titulo-ia-p2">Sectores compatibles (IA)</h2>
+          <span class="ai-badge">Simulación de IA</span>
+        </div>
+
+        <!-- Interruptor Usar mis preferencias -->
+        <div class="switch-row">
+          <label for="toggle-preferencias" class="switch-label">
+            <strong>Usar mis preferencias</strong>
+            <span>Activa los controles para recalcular</span>
+          </label>
+          <input type="checkbox" id="toggle-preferencias" class="toggle-input" checked>
+        </div>
+
+        <!-- Controles deslizantes de ponderación -->
+        <div class="sliders-box" id="contenedor-sliders">
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="slider-sueldo">Importancia de sueldo</label>
+              <output id="val-sueldo" for="slider-sueldo">80 %</output>
+            </div>
+            <input type="range" id="slider-sueldo" min="0" max="100" value="80">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="slider-modalidad">Importancia de modalidad</label>
+              <output id="val-modalidad" for="slider-modalidad">60 %</output>
+            </div>
+            <input type="range" id="slider-modalidad" min="0" max="100" value="60">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="slider-crecimiento">Importancia de crecimiento</label>
+              <output id="val-crecimiento" for="slider-crecimiento">75 %</output>
+            </div>
+            <input type="range" id="slider-crecimiento" min="0" max="100" value="75">
+          </div>
+        </div>
+
+        <!-- Resultados dinámicos ordenados en tiempo real -->
+        <ul class="sector-ranking" id="lista-sectores-ia" aria-live="polite">
+          <!-- Renderizado inicial y actualizado por JS -->
+        </ul>
+
+        <button type="button" class="btn-link" id="btn-ver-porque-p2" aria-expanded="false" aria-controls="explicacion-ia-p2">
+          Ver por qué
+        </button>
+        <div id="explicacion-ia-p2" class="ai-explanation" hidden>
+          <p>El cálculo pondera en tiempo real tus 3 prioridades frente a los datos verificados de cada oferta (banda salarial, días remotos y presupuesto de capacitación).</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Conecta Empleo &copy; 2026 — Comparación transparente y centrada en el usuario.</p>
+    </div>
+  </footer>
+
+  <!-- Barra de navegación inferior consistente -->
+  <nav class="bottom-nav" aria-label="Navegación inferior de pantallas">
+    <a href="index.html">
+      <span class="nav-icon" aria-hidden="true">&#127968;</span>
+      <span>Mi ruta</span>
+    </a>
+    <a href="pantalla2.html" aria-current="page">
+      <span class="nav-icon" aria-hidden="true">&#9878;</span>
+      <span>Comparador</span>
+    </a>
+    <a href="pantalla3.html">
+      <span class="nav-icon" aria-hidden="true">&#128221;</span>
+      <span>Postulación</span>
+    </a>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
